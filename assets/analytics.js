@@ -111,7 +111,8 @@
   }));
   document.addEventListener("click", e => {
     if (!(e.target instanceof Element)) return;
-    if (e.target.closest("#briefTop,#briefBottom")) event("project_brief_open");
+    if (e.target.closest("[data-telegram-contact]")) event("telegram_contact_click");
+    else if (e.target.closest("#briefTop,#briefBottom")) event("project_brief_open");
     else if (e.target.closest("#copyBrief")) event("project_brief_copy_click");
     else {
       const a=e.target.closest("[data-project]");
