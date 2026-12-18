@@ -1,0 +1,154 @@
+name: IndexNow — notify search engines
+on:
+  workflow_run:
+    workflows: ["pages build and deployment"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+jobs:
+  notify:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      INDEXNOW_KEY: 1e9ae04b75854a7d801f89ad356df7c0
+    steps:
+      - name: Notify IndexNow after Pages deployment
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import base64, json, os, time
+          import urllib.request, urllib.error, urllib.parse
+          import xml.etree.ElementTree as ET
+
+          host = "amrodor-pixel.github.io"
+          site = "https://" + host
+          repo = os.environ["GITHUB_REPOSITORY"]
+          key = os.environ["INDEXNOW_KEY"]
+          event = json.load(open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8"))
+          workflow = ".github/workflows/indexnow.yml"
+
+          def api(path):
+              req = urllib.request.Request(
+                  "https://api.github.com/repos/" + repo + path,
+                  headers={"Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                           "Accept": "application/vnd.github+json",
+                           "X-GitHub-Api-Version": "2022-11-28",
+                           "User-Agent": "AMRODOR-IndexNow"})
+              with urllib.request.urlopen(req, timeout=20) as res:
+                  return json.load(res)
+
+          def read_file(path, sha):
+              item = api("/contents/" + path + "?ref=" + sha)
+              return base64.b64decode(item["content"])
+
+          def read_tree(sha):
+              tree_sha = api("/git/commits/" + sha)["tree"]["sha"]
+              tree = api("/git/trees/" + tree_sha + "?recursive=1")
+              if tree.get("truncated"):
+                  raise RuntimeError("Repository tree truncated")
+              return {item["path"]: item["sha"] for item in tree["tree"]
+                      if item["type"] == "blob"}
+
+          def sitemap(data):
+              root = ET.fromstring(data)
+              urls = set()
+              for node in root.findall("{*}url/{*}loc"):
+                  url = (node.text or "").strip()
+                  parts = urllib.parse.urlsplit(url)
+                  if parts.scheme != "https" or parts.netloc != host or parts.query or parts.fragment:
+                      raise ValueError("Unexpected sitemap URL: " + url)
+                  urls.add(url)
+              if not urls:
+                  raise ValueError("Empty sitemap")
+              return urls
+
+          def page_path(url):
+              path = urllib.parse.unquote(urllib.parse.urlsplit(url).path).lstrip("/")
+              return path + "index.html" if not path or path.endswith("/") else path
+
+          run = event.get("workflow_run")
+          manual = run is None
+          workflow_id = str(run["workflow_id"]) if run else "458933002"
+          runs = api("/actions/workflows/" + workflow_id +
+                     "/runs?branch=main&status=success&per_page=100")["workflow_runs"]
+          successful = sorted(runs, key=lambda x: (x["run_number"], x["run_attempt"]), reverse=True)
+          if not successful:
+              raise RuntimeError("No successful Pages deployment found")
+          deployed = run or successful[0]
+          current = deployed["head_sha"]
+          if not manual and successful[0]["run_number"] > deployed["run_number"]:
+              print("A newer Pages deployment already succeeded; skipping superseded run.")
+              raise SystemExit(0)
+
+          tree = read_tree(current)
+          current_map = read_file("sitemap.xml", current)
+          urls = sitemap(current_map)
+          if any(page_path(url) not in tree for url in urls):
+              raise RuntimeError("Sitemap URL does not map to a deployed page")
+          previous = next((r for r in successful
+                           if r["run_number"] < deployed["run_number"]), None)
+          selected = set(urls)
+          if not manual and previous:
+              old = read_tree(previous["head_sha"])
+              if workflow in old and key + ".txt" in old and "sitemap.xml" in old:
+                  old_urls = sitemap(read_file("sitemap.xml", previous["head_sha"]))
+                  selected = (urls - old_urls) | (old_urls - urls)
+                  selected |= {u for u in urls & old_urls
+                               if old.get(page_path(u)) != tree.get(page_path(u))}
+                  changed = {p for p in set(old) | set(tree) if old.get(p) != tree.get(p)}
+                  if any(p.endswith((".css", ".js", ".svg", ".png", ".jpg", ".jpeg", ".webp", ".woff2"))
+                         and not p.startswith(".github/") for p in changed):
+                      selected |= urls
+          if not selected:
+              print("No indexable page changes; no request sent.")
+              raise SystemExit(0)
+
+          def live(path):
+              req = urllib.request.Request(site + "/" + path,
+                    headers={"User-Agent": "AMRODOR-IndexNow", "Cache-Control": "no-cache"})
+              with urllib.request.urlopen(req, timeout=15) as res:
+                  return res.read()
+
+          for attempt in range(6):
+              try:
+                  if live(key + ".txt").decode("utf-8").strip() != key:
+                      raise RuntimeError("Live IndexNow key does not match")
+                  if sitemap(live("sitemap.xml")) != urls:
+                      raise RuntimeError("Live sitemap differs from deployment")
+                  break
+              except (OSError, ValueError, RuntimeError, ET.ParseError) as err:
+                  if attempt == 5:
+                      raise
+                  print("Waiting for public files:", err)
+                  time.sleep(10)
+
+          payload = {"host": host, "key": key,
+                     "keyLocation": site + "/" + key + ".txt",
+                     "urlList": sorted(selected)}
+          req = urllib.request.Request("https://api.indexnow.org/indexnow",
+                    data=json.dumps(payload).encode("utf-8"),
+                    headers={"Content-Type": "application/json; charset=utf-8",
+                             "User-Agent": "AMRODOR-IndexNow"}, method="POST")
+          try:
+              with urllib.request.urlopen(req, timeout=30) as res:
+                  status = res.status
+          except urllib.error.HTTPError as err:
+              print("IndexNow error:", err.code, err.read(500).decode("utf-8", "replace"))
+              raise
+          if status not in (200, 202):
+              raise RuntimeError("Unexpected IndexNow response: " + str(status))
+          print("IndexNow HTTP", status, "- submitted", len(selected), "URL(s)")
+          for url in sorted(selected):
+              print(url)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
+              print(f"IndexNow HTTP {status}: {len(selected)} URL(s) submitted. "
+                    "Acceptance does not guarantee indexing.", file=out)
+          PY
