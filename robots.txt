@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://amrodor-pixel.github.io/sitemap.xml
