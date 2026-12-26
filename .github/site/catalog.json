@@ -1,0 +1,347 @@
+{
+  "projects": [
+    [
+      "civic",
+      "AMRODOR CIVIC",
+      "#a9efc3",
+      "#203c36",
+      "vision",
+      [
+        "Web",
+        "AI / OCR"
+      ],
+      [
+        "Фотография вместо ручного заполнения",
+        "Photo-assisted reporting"
+      ],
+      [
+        "Помощник для подготовки обращений о возможных нарушениях парковки.",
+        "A tool for preparing reports about possible parking violations."
+      ],
+      [
+        "Сократить число ручных действий и снизить вероятность ошибок при заполнении.",
+        "Reduce repetitive data entry and opportunities for mistakes."
+      ],
+      [
+        [
+          "Распознавание текста на фотографии с ручной проверкой",
+          "Photo text recognition with manual verification"
+        ],
+        [
+          "Структурирование сведений для обращения",
+          "Structured information for reports"
+        ],
+        [
+          "Компактный мобильный сценарий",
+          "Focused mobile workflow"
+        ]
+      ],
+      [
+        "Опубликованный продукт в развитии; пользователь проверяет сведения и самостоятельно отправляет обращение.",
+        "Published product under development; users verify details and submit reports themselves."
+      ]
+    ],
+    [
+      "coffee",
+      "Coffee Sensory Lab",
+      "#edc18d",
+      "#392c25",
+      "coffee",
+      [
+        "Web",
+        "Data science"
+      ],
+      [
+        "От желаемого вкуса к рецепту",
+        "From desired taste to brewing choices"
+      ],
+      [
+        "Наука о приготовлении кофе в понятном интерфейсе: изучение связи рецепта и вкуса.",
+        "Coffee brewing science in an approachable interface, exploring the relationship between recipes and taste."
+      ],
+      [
+        "Помочь осознанно менять рецепт вместо перебора множества параметров.",
+        "Help people make intentional recipe changes rather than guess across many variables."
+      ],
+      [
+        [
+          "Исследование влияния параметров заваривания",
+          "Explore the effects of brewing parameters"
+        ],
+        [
+          "Визуализация предполагаемого вкусового профиля",
+          "Visualize estimated sensory profiles"
+        ],
+        [
+          "Направление Taste First: выбор желаемого вкуса",
+          "Taste First direction: start with the desired taste"
+        ]
+      ],
+      [
+        "Функциональный прототип; вкусовые оценки ориентировочные, а не лабораторные измерения.",
+        "Functional prototype; sensory estimates are not laboratory measurements."
+      ]
+    ],
+    [
+      "monitor",
+      "AMRODOR Monitor",
+      "#9cbfff",
+      "#253348",
+      "radar",
+      [
+        "Android",
+        "Automation"
+      ],
+      [
+        "Меньше повторных проверок",
+        "Fewer repetitive checks"
+      ],
+      [
+        "Локальный инструмент наблюдения за изменениями на совместимых публичных страницах.",
+        "A local tool for watching changes on compatible public web pages."
+      ],
+      [
+        "Снизить время, затрачиваемое на ручную проверку меняющейся информации.",
+        "Reduce time spent repeatedly checking changing information."
+      ],
+      [
+        [
+          "Настраиваемые условия наблюдения",
+          "Configurable monitoring conditions"
+        ],
+        [
+          "История проверок и уведомления",
+          "Check history and notifications"
+        ],
+        [
+          "Локальное управление настройками",
+          "Local configuration"
+        ]
+      ],
+      [
+        "Экспериментальный прототип; не обходит авторизацию, CAPTCHA или ограничения сайтов.",
+        "Experimental prototype; does not bypass authentication, CAPTCHA or website restrictions."
+      ]
+    ],
+    [
+      "studio",
+      "AMRODOR AI STUDIO",
+      "#c2b1f5",
+      "#302b43",
+      "media",
+      [
+        "Automation",
+        "Media"
+      ],
+      [
+        "Меньше рутины в работе с видео",
+        "Less repetitive work in video production"
+      ],
+      [
+        "Инженерный инструментарий для отдельных этапов обработки и подготовки медиа.",
+        "Engineering tools for selected stages of media processing and preparation."
+      ],
+      [
+        "Сократить повторяющиеся операции, оставив творческие решения человеку.",
+        "Reduce repetitive work while leaving creative decisions to the person."
+      ],
+      [
+        [
+          "Обработка и преобразование медиа",
+          "Media processing and conversion"
+        ],
+        [
+          "Эксперименты с оформлением и последовательностью материала",
+          "Experiments with presentation and storytelling"
+        ],
+        [
+          "Технический контроль качества",
+          "Technical quality checks"
+        ]
+      ],
+      [
+        "Инженерный прототип; полноценная сквозная приёмка не завершена.",
+        "Engineering prototype; full end-to-end validation is incomplete."
+      ]
+    ],
+    [
+      "auto",
+      "AMRODOR Auto Lab",
+      "#a8d1d6",
+      "#29393c",
+      "car",
+      [
+        "AI / ML",
+        "Vision"
+      ],
+      [
+        "Исследуем возможности компьютерного зрения",
+        "Exploring computer vision"
+      ],
+      [
+        "Эксперименты с распознаванием транспортных объектов на локальных устройствах.",
+        "Experiments in recognizing vehicle-related objects on local devices."
+      ],
+      [
+        "Изучить баланс между качеством распознавания, скоростью и ресурсами устройства.",
+        "Explore the trade-off between recognition quality, speed and device resources."
+      ],
+      [
+        [
+          "Распознавание визуальных признаков",
+          "Visual attribute recognition"
+        ],
+        [
+          "Исследование распознавания текста",
+          "Text recognition research"
+        ],
+        [
+          "Сравнение устойчивости подходов",
+          "Comparing robustness of approaches"
+        ]
+      ],
+      [
+        "Исследовательский прототип; подтверждённых метрик точности пока нет.",
+        "Research prototype; validated accuracy metrics are not yet available."
+      ]
+    ],
+    [
+      "genetic",
+      "AMRODOR Genetic Lab",
+      "#80dbca",
+      "#203a38",
+      "dna",
+      [
+        "Data science",
+        "Research"
+      ],
+      [
+        "Научная информация понятным языком",
+        "Scientific information in plain language"
+      ],
+      [
+        "Исследовательский подход к локальной интерпретации генетических данных.",
+        "A research approach to local interpretation of genetic data."
+      ],
+      [
+        "Объяснять научные находки, неопределённость и ограничения без публичной передачи генетических файлов.",
+        "Explain scientific findings, uncertainty and limitations without public submission of genetic files."
+      ],
+      [
+        [
+          "Работа с открытыми научными источниками",
+          "Working with open scientific references"
+        ],
+        [
+          "Исследовательская интерпретация и понятные отчёты",
+          "Research interpretation and readable reports"
+        ],
+        [
+          "Явное обозначение неопределённости",
+          "Explicit treatment of uncertainty"
+        ]
+      ],
+      [
+        "Закрытый исследовательский прототип. Требуются проверка лицензий, клиническая валидация и оценка защиты данных. Не предназначен для диагностики или изменения лечения.",
+        "Private research prototype. Licensing, clinical validation and data protection require review. Not for diagnosis or treatment changes."
+      ]
+    ],
+    [
+      "health",
+      "AMRODOR Health",
+      "#8ed6eb",
+      "#20343e",
+      "health",
+      [
+        "Android",
+        "Digital health"
+      ],
+      [
+        "Наблюдения без лишних действий",
+        "Everyday observations with less friction"
+      ],
+      [
+        "Локальный цифровой дневник для подготовки к консультации специалиста.",
+        "A local digital diary for preparing for a clinical appointment."
+      ],
+      [
+        "Упростить регулярную фиксацию наблюдений и подготовку структурированного отчёта.",
+        "Make routine observations and preparation of structured reports easier."
+      ],
+      [
+        [
+          "Минимум действий при внесении сведений",
+          "Minimal interaction when recording information"
+        ],
+        [
+          "Локальная работа с данными",
+          "Local data handling"
+        ],
+        [
+          "Отчёты для обсуждения со специалистом",
+          "Reports for discussion with a clinician"
+        ]
+      ],
+      [
+        "Закрытое тестирование Android; не является диагностическим инструментом.",
+        "Private Android testing; not a diagnostic tool."
+      ]
+    ]
+  ],
+  "insights": [
+    [
+      "taste-first",
+      "Sensory Science",
+      [
+        "Почему начинать с вкуса, а не с рецепта",
+        "Why start with taste rather than a recipe"
+      ],
+      [
+        [
+          "При выборе рецепта легко потеряться в дозировках, температуре и помоле. Мы исследуем обратную постановку задачи: сначала определить желаемое впечатление от напитка, затем предложить понятные направления изменения параметров.",
+          "Recipe selection can become a maze of dose, temperature and grind. We explore the reverse approach: identify the desired sensory experience first, then suggest understandable directions for changing parameters."
+        ],
+        [
+          "Вкус зависит от зерна, воды и техники, поэтому подсказки рассматриваются как гипотезы для эксперимента, а не как гарантированный результат. Цель — сделать научные ограничения понятными, не превращая интерфейс в таблицу формул.",
+          "Taste depends on the beans, water and technique, so suggestions are hypotheses for experimentation, not guaranteed outcomes. The goal is to make scientific limitations understandable without turning the interface into a table of formulas."
+        ]
+      ]
+    ],
+    [
+      "target-object",
+      "Computer Vision",
+      [
+        "Как выбрать нужный объект на фотографии",
+        "How to select the relevant object in a photo"
+      ],
+      [
+        [
+          "Распознать отдельные элементы изображения и понять, какой объект интересует пользователя, — разные задачи. В кадре могут быть похожие предметы, фон и случайные детали.",
+          "Recognizing elements in an image and understanding which object the user cares about are different problems. A frame may contain similar objects, background clutter and incidental details."
+        ],
+        [
+          "В наших исследованиях важны устойчивость к неоднозначности и возможность ручной проверки. Когда уверенности недостаточно, полезнее дать человеку контроль, чем выдавать сомнительный результат за точный.",
+          "Our research emphasizes robustness to ambiguity and the ability to verify results manually. When confidence is insufficient, user control is more useful than presenting a questionable result as certain."
+        ]
+      ]
+    ],
+    [
+      "local-first",
+      "Privacy & Design",
+      [
+        "Почему мы выбираем локальные инструменты",
+        "Why we favor local tools"
+      ],
+      [
+        [
+          "Не каждую задачу нужно решать в облаке. Для некоторых сценариев локальная обработка уменьшает зависимость от сети и помогает ограничить передачу пользовательских данных.",
+          "Not every task needs the cloud. In some workflows local processing reduces network dependence and helps limit the transfer of user data."
+        ],
+        [
+          "Это не универсальное решение: производительность, обновления и безопасность всё равно требуют внимания. Мы предпочитаем выбирать архитектуру по задаче, а не по моде, и объяснять компромиссы.",
+          "This is not a universal solution: performance, updates and security still need attention. We prefer to choose architecture according to the task, not fashion, and explain the trade-offs."
+        ]
+      ]
+    ]
+  ]
+}

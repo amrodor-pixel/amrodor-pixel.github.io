@@ -1,0 +1,33 @@
+name: Portfolio checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node .github/site/generate.cjs --check
+      - run: node --check assets/site.js
+      - run: python3 .github/site/check.py
+  live:
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify published homepages and sitemap
+        run: |
+          for n in {1..12}; do
+            if curl -fsS --max-time 10 https://amrodor-pixel.github.io/ -o /tmp/ru && curl -fsS --max-time 10 https://amrodor-pixel.github.io/en/ -o /tmp/en && curl -fsS --max-time 10 https://amrodor-pixel.github.io/sitemap.xml -o /tmp/sitemap && cmp -s index.html /tmp/ru && cmp -s en/index.html /tmp/en && cmp -s sitemap.xml /tmp/sitemap; then
+              echo "Published pages match commit"
+              exit 0
+            fi
+            sleep 10
+          done
+          exit 1

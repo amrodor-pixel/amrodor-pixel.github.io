@@ -116,7 +116,7 @@
     else if (e.target.closest("#copyBrief")) event("project_brief_copy_click");
     else {
       const a=e.target.closest("[data-project]");
-      if (a && ["civic","coffee","monitor","studio","auto"].includes(a.dataset.project))
+      if (a && ["civic","coffee","monitor","studio","auto","genetic","health"].includes(a.dataset.project))
         event("project_details_open",{project_id:a.dataset.project});
     }
   },true);
