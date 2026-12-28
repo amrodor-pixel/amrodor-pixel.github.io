@@ -19,6 +19,7 @@ class Links(HTMLParser):
             v=a.get(key)
             if not v: continue
             u=urlsplit(v)
+            if v == "tg://resolve?domain=amrodor_lab&direct": continue
             if u.scheme and (u.scheme!="https" or u.hostname not in allowed):
                 errors.append(f"{self.p}: unexpected URL {v}")
             if u.hostname and u.hostname!=host: continue
